@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+.venv/
+data/generated/
+reports/weekly_detail.csv
+*.sqlite
+*.sqlite3
+.env
+.env.*
+!.env.example
