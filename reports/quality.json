@@ -1,0 +1,25 @@
+{
+  "status": "passed",
+  "synthetic": true,
+  "rows": {
+    "stores": 15,
+    "products": 20,
+    "sales": 25200,
+    "inventory": 10640
+  },
+  "sales_units": 26142,
+  "reconciled_weekly_units": 26142,
+  "first_date": "2026-08-03",
+  "last_date": "2026-10-25",
+  "checks": [
+    "schemas",
+    "required_fields",
+    "primary_keys",
+    "foreign_keys",
+    "nonnegative_integer_quantities",
+    "complete_sales_grid",
+    "complete_weeks",
+    "inventory_date_range",
+    "sales_reconciliation"
+  ]
+}

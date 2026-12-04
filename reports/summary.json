@@ -1,0 +1,15 @@
+{
+  "synthetic": true,
+  "seed": 2026,
+  "week_start": "2026-10-19",
+  "week_end": "2026-10-25",
+  "units": 2168,
+  "previous_units": 2159,
+  "growth": 0.00416859657248736,
+  "expected_pairs": 300,
+  "observed_pairs": 280,
+  "coverage": 0.9333333333333333,
+  "observed_availability": 0.9178571428571428,
+  "low_stock_pairs": 44,
+  "stale_pairs": 20
+}
