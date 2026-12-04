@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Retail Insights · Caso sintético</title>
+<style>
+:root{--ink:#142638;--muted:#53677c;--line:#d6e0e9;--blue:#195ac0;--red:#aa332d}*{box-sizing:border-box}body{margin:0;background:#f1f5f9;color:var(--ink);font:1rem/1.5 system-ui,sans-serif}.wrap{width:min(1240px,92%);margin:auto}header{background:var(--ink);color:white;padding:2.6rem 0}.eyebrow{font-size:.875rem;letter-spacing:.12em;text-transform:uppercase;color:#aecdf6}h1{font-size:clamp(2rem,5vw,3rem);letter-spacing:-.04em;margin:.4rem 0}header p{color:#c4d3e3;margin:.6rem 0}.notice{background:#fff2d6;color:#684700;border-bottom:1px solid #e7cc95;padding:.8rem 0;font-size:.95rem}.toolbar{display:flex;justify-content:space-between;align-items:end;gap:1.5rem;margin:2rem 0}label{display:block;font-size:.9rem;font-weight:650;margin-bottom:.4rem}select{font:inherit;border:1px solid #9aafc4;border-radius:5px;background:white;color:var(--ink);padding:.7rem 2rem .7rem .8rem;min-width:16rem}select:focus-visible,a:focus-visible{outline:3px solid var(--blue);outline-offset:3px}.period{font-size:.95rem;color:var(--muted)}.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem}.kpi,.panel{background:white;border:1px solid var(--line);border-radius:8px;padding:1.4rem}.kpi h2{font-size:.95rem;color:var(--muted);font-weight:550;margin:0}.value{font-size:2rem;letter-spacing:-.04em;font-weight:750;display:block;margin:.6rem 0 .25rem}.hint{font-size:.875rem;color:var(--muted)}.panel{margin:1.4rem 0}h2{font-size:1.3rem;letter-spacing:-.02em;margin:0 0 .7rem}.sub{color:var(--muted);font-size:.95rem;margin:0 0 1rem}.chart{display:flex;gap:.6rem;align-items:stretch;min-height:220px}.column{display:flex;flex-direction:column;flex:1;min-width:0;justify-content:end;text-align:center}.column small{font-size:.875rem;color:var(--muted)}.track{height:160px;display:flex;align-items:end;margin:.5rem 0}.bar{background:var(--blue);width:100%;border-radius:3px 3px 0 0;min-height:1px}.column:last-child .bar{background:#c4512c}.column span{font-size:.875rem}.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:.95rem;white-space:nowrap}th,td{text-align:right;padding:.75rem .65rem;border-bottom:1px solid var(--line)}th{font-weight:650;background:#f5f8fc}th:first-child,td:first-child{text-align:left}.negative{color:var(--red);font-weight:650}.footnotes{display:grid;grid-template-columns:1fr 1fr;gap:2rem;margin:2rem 0;color:var(--muted);font-size:.95rem}.footnotes h2{color:var(--ink)}.footnotes p{margin:.5rem 0}a{color:var(--blue);text-underline-offset:.2em}footer{font-size:.875rem;color:var(--muted);padding:1rem 0 2rem}#status{font-size:.95rem;color:var(--muted)}@media(max-width:850px){.kpis{grid-template-columns:1fr 1fr}.chart{overflow-x:auto}.column{min-width:48px}.footnotes{grid-template-columns:1fr;gap:1rem}}@media(max-width:520px){.toolbar{display:block}.period{margin-top:1rem}.kpi{padding:1rem}.value{font-size:1.6rem}.panel{padding:1rem}.wrap{width:94%}}@media print{body{background:white}.wrap{width:100%}header{color:black;background:white}.notice{background:white}select{border:0}.scroll{overflow:visible}table{font-size:.75rem}.panel{break-inside:avoid}}
+</style></head><body>
+<header><div class="wrap"><div class="eyebrow">Diego · Análisis de datos y programación</div><h1>Retail Insights</h1><p>Ventas, inventario observado y calidad de la información.</p></div></header>
+<div class="notice"><div class="wrap"><strong>Demostración con datos 100% sintéticos.</strong> Tiendas y productos ficticios. Estos resultados no representan una empresa.</div></div>
+<main class="wrap"><div class="toolbar"><div><label for="store">Filtrar tienda</label><select id="store"><option value="all">Todas las tiendas</option></select></div><div class="period" id="period"></div></div>
+<div class="kpis" aria-live="polite"><section class="kpi"><h2>Ventas de la semana</h2><span class="value" id="units"></span><span class="hint" id="growth"></span></section><section class="kpi"><h2>Cobertura de inventario</h2><span class="value" id="coverage"></span><span class="hint" id="coverage-detail"></span></section><section class="kpi"><h2>Disponibilidad observada</h2><span class="value" id="availability"></span><span class="hint">Sobre los pares observados</span></section><section class="kpi"><h2>Inventario bajo</h2><span class="value" id="low"></span><span class="hint" id="stale"></span></section></div>
+<section class="panel"><h2>Ventas por semana</h2><p class="sub">Unidades vendidas. Semanas completas de lunes a domingo; escala desde cero.</p><div class="chart" id="chart" role="img" aria-label="Ventas semanales"></div><p class="hint">Los valores están visibles sobre cada barra. El detalle está disponible en store_weekly.csv.</p></section>
+<section class="panel"><h2>Dónde investigar</h2><p class="sub">Última semana, ordenada por cambio en unidades: primero las mayores caídas. Una señal de inventario no demuestra la causa de una caída.</p><p id="status" role="status"></p><div class="scroll"><table><thead><tr><th scope="col">Tienda</th><th scope="col">Unidades</th><th scope="col">Cambio uds.</th><th scope="col">Variación</th><th scope="col">Cobertura</th><th scope="col">Disponibilidad</th><th scope="col">Bajo (0–1)</th><th scope="col">Antiguos &gt;3d</th></tr></thead><tbody id="table"></tbody></table></div></section>
+<div class="footnotes"><section><h2>Cómo leer los indicadores</h2><p><strong>Cobertura:</strong> pares tienda–SKU con al menos una observación dentro de la semana / surtido esperado.</p><p><strong>Disponibilidad observada:</strong> pares con más de cero unidades / pares observados. No mide presencia física en anaquel. Incluye registros antiguos dentro de la semana, identificados aparte.</p><p><strong>Antigüedad:</strong> días desde la última observación de la semana hasta el domingo. Más de 3 días activa la señal de revisión.</p></section><section><h2>Lo que esta simulación permite demostrar</h2><p>Se conserva el último inventario de cada semana. Sin visita significa <strong>sin dato</strong>; no se convierte en cero ni se arrastra una observación anterior.</p><p>Las ventas y el inventario se generan por separado. No se estima venta perdida, causalidad, balance de existencias ni ahorro real.</p><p><a href="findings.md">Leer hallazgos y límites</a> · <a href="store_weekly.csv">Descargar tabla semanal</a> · <a href="quality.json">Ver validaciones</a></p></section></div>
+</main><footer class="wrap">Caso reproducible con Python y SQL · Sin conexiones externas · Semilla <span id="seed"></span></footer>
+<script>
+const data=__PAYLOAD__;
+const fmt=new Intl.NumberFormat('es-CR');
+const pct=x=>x===null?'Sin dato':new Intl.NumberFormat('es-CR',{style:'percent',maximumFractionDigits:1}).format(x);
+const node=id=>document.getElementById(id);
+const selector=node('store');
+const latest=data.summary.week_start;
+const weeks=[...new Set(data.rows.map(r=>r.week_start))].sort();
+data.rows.filter(r=>r.week_start===latest).forEach(r=>{const o=document.createElement('option');o.value=r.store_id;o.textContent=r.store_name;selector.appendChild(o)});
+node('period').textContent=`Semana ${latest} a ${data.summary.week_end} · vs. semana anterior`;
+node('seed').textContent=data.summary.seed;
+function render(){
+ const all=data.rows.filter(r=>selector.value==='all'||r.store_id===selector.value);
+ const current=all.filter(r=>r.week_start===latest);
+ const sum=(arr,key)=>arr.reduce((a,r)=>a+(r[key]??0),0);
+ const units=sum(current,'units'),prev=sum(current,'previous_units'),expected=sum(current,'expected_pairs'),observed=sum(current,'observed_pairs'),available=sum(current,'available_pairs');
+ node('units').textContent=fmt.format(units);
+ node('growth').textContent=`${pct(prev?units/prev-1:null)} vs. semana anterior`;
+ node('coverage').textContent=pct(expected?observed/expected:null);
+ node('coverage-detail').textContent=`${observed} de ${expected} pares tienda–SKU`;
+ node('availability').textContent=pct(observed?available/observed:null);
+ node('low').textContent=observed?fmt.format(sum(current,'low_stock_pairs')):'Sin dato';
+ node('stale').textContent=`${sum(current,'stale_pairs')} observaciones antiguas (>3 días)`;
+ const totals=weeks.map(w=>sum(all.filter(r=>r.week_start===w),'units'));
+ const max=Math.max(...totals,1);node('chart').replaceChildren();
+ totals.forEach((total,i)=>{const col=document.createElement('div');col.className='column';
+  const label=document.createElement('small');label.textContent=fmt.format(total);
+  const track=document.createElement('div');track.className='track';
+  const bar=document.createElement('div');bar.className='bar';bar.style.height=`${100*total/max}%`;track.appendChild(bar);
+  const week=document.createElement('span');week.textContent=weeks[i].slice(5);col.append(label,track,week);node('chart').appendChild(col)});
+ node('chart').setAttribute('aria-label',totals.map((t,i)=>`${weeks[i]}: ${t} unidades`).join('; '));
+ node('table').replaceChildren();
+ [...current].sort((a,b)=>a.gap_units-b.gap_units).forEach(r=>{const tr=document.createElement('tr');
+  [r.store_name,fmt.format(r.units),`${r.gap_units>0?'+':''}${r.gap_units}`,pct(r.growth),pct(r.coverage),pct(r.observed_availability),r.observed_pairs?r.low_stock_pairs:'Sin dato',r.observed_pairs?r.stale_pairs:'Sin dato'].forEach((v,i)=>{const td=document.createElement('td');td.textContent=v;if(i===2&&r.gap_units<0)td.className='negative';tr.appendChild(td)});node('table').appendChild(tr)});
+ node('status').textContent=`${current.length} tiendas · ${current.filter(r=>r.observed_pairs===0).length} sin inventario observado esta semana`;
+}
+selector.addEventListener('change',render);render();
+</script></body></html>
